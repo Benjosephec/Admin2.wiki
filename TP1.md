@@ -10,7 +10,11 @@ Date de réalisation : 07-02-25
 
 Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande ?
 
--->  
+ 1. Notre client envoie une requête au démon Docker
+ 2. Le démon Docker a extrait l'image « hello-world » du Docker Hub.
+ 3. Le démon Docker a créé un nouveau conteneur à partir de cette image.
+ 4. Le démon Docker a transmis cette sortie au client Docker, qui l'a envoyée à votre terminal.
+    à votre terminal.
 
 ### 1.2.  Observer un container
 
