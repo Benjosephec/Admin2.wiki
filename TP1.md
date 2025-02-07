@@ -1,5 +1,6 @@
 
-Noms des auteurs :  Benjamin
+Noms des auteurs :  Benjamin, Simon
+
 Date de réalisation : 07-02-25
 
 
@@ -7,7 +8,9 @@ Date de réalisation : 07-02-25
 
 ### 1.1. Hello World 
 
-Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
+Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande ?
+
+-->  
 
 ### 1.2.  Observer un container
 
