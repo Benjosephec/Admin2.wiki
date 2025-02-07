@@ -13,7 +13,7 @@ Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de
  1. Le client Docker a communiqué avec le serveur Docker (le démon).
  2. Le serveur Docker a téléchargé l'image « hello-world » depuis Docker Hub.
  3. Le serveur Docker a créé un conteneur à partir de cette image, ce qui a généré le message que vous lisez.
- 4.Le serveur Docker a envoyé ce message au client Docker, qui l'a affiché dans votre terminal.
+ 4. Le serveur Docker a envoyé ce message au client Docker, qui l'a affiché dans votre terminal.
 
 
 ### 1.2.  Observer un container
