@@ -38,6 +38,7 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 ### 2.1. Interagir avec un container
 
 1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
+--> Le i est pour indiquer _interactive_ et le t est pour le _terminal_
 2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
 3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
 4. Avec quel utilisateur êtes-vous loggé? 
