@@ -1,61 +1,78 @@
-
 # 1. Bug report
 
-Cette section doit être publiée à deux endroits : 
-- dans la section Issues de votre repository de groupe
-- dans la page Wiki contenant l'ensemble de votre rapport de troubleshooting
+## Titre
 
-Elle contiendra les éléments suivants : 
+**Impossible de se connecter à la base de données MariaDB depuis un site PHP — base créée manuellement , problème après redémarrage du container**
 
-- Un titre, décrivant brièvement mais précisément le bug et son contexte
-- Un descriptif du bug, avec des screenshots illustrant les symptômes, avec :  
-	- le résultat normalement attendu
-	- le résultat obtenu (bug)
-- Un descriptif du système dans lequel le bug se produit
-	- infrastructure impliquée (idéalement avec un schéma)
-	- logiciels utilisés (avec leur version)
-	- configurations utilisées (pointeurs vers les fichiers)
-- Les étapes précises pour reproduire le bug
-- Eventuellement (pour l'issue Github) : un début d'analyse, listant quelques symptômes déjà collectés avec : 
-	- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-	- le résultat obtenu  (screenshot)
-	- la conclusion que vous tirez de cette étape d'analyse
+---
+
+## Descriptif du bug
+
+Lors de la mise en place de notre site PHP, la connexion à la base de données MariaDB fonctionnait à la première exécution. Cependant, lors d'un redémarrage du container MariaDB, la connexion échouait.
+
+- **Résultat normalement attendu :**\
+  Le site PHP doit pouvoir se connecter automatiquement à la base MariaDB dès son lancement, même après redémarrage du container MariaDB.
+
+- **Résultat obtenu (bug) :**\
+  Le site PHP affiche une erreur de connexion à la base de données après redémarrage du container MariaDB.
+
+**Screenshots à insérer :**
+
+- Message d’erreur affiché sur le site PHP.
+- Logs d’erreur Apache / PHP.
+
+---
+
+## Descriptif du système
+
+- **Infrastructure impliquée :**\
+  Site PHP hébergé dans un container Docker, base de données MariaDB hébergée dans un autre container sur le même VPS.
+
+*(Schéma d’infrastructure à insérer ici.)*
+
+- **Logiciels utilisés :**
+
+  - MariaDB version : 11.1.6
+  - Docker version : 20.10.24
+  - Php version : 8.3.19
+
+
+- **Configurations utilisées :**\
+  Base de données créée manuellement via MariaDB CLI dans son container.
+
+---
+
+## Étapes pour reproduire le bug
+
+1. Créer la base de données manuellement dans le container MariaDB via la console.
+2. Lancer le site PHP depuis un autre container Docker.
+3. La connexion fonctionne une première fois.
+4. Redémarrer le container MariaDB.
+5. La connexion échoue.
+---
+
 
 # 2. Analyse du problème
 
-Dans cette section, vous listez systématiquement tous les symptômes collectés.  Pour chaque étape, vous donnez, brièvement mais précisément : 
-- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-- le résultat obtenu  (screenshot)
-- la conclusion que vous tirez de cette étape d'analyse
 
-## Exemple de premier symptôme
-- Commande : depuis un poste client sur Internet, effectuer un ```ping www.lx-y.ephec-ti.be```. 
-- Résultat obtenu : 100% de perte, request timeout
-- Conclusions : 
-	- Le ping a pu partir vers une adresse IP => La résolution DNS a renvoyé une adresse
-	- Le ping n'est pas revenu => l'hôte est down ou les messages ICMP sont filtrés.  
-## Second symptome
-- Commande : ....
-- Résultat obtenu : ... 
-- Conclusions : .... 
 
-# 3. Explication du problème 
-Détaillez ici ce qui posait problème  : 
-- Le bug en lui-même : ligne de config erronnée, opération non effectuée, ... 
-	- Ex : le serveur DNS n'a pas été redémarré après modification du fichier de zone
-- L'explication : pourquoi cette erreur a mené aux symptômes observés.  
-	- Ex : Tant que les configurations ne sont pas rechargées par ex. par un redémarrage, le serveur continue sur la version du fichier de zone qu'il a en mémoire, sans tenir compte des changements effectués sur le disque.  
+# 3. Explication du problème
+
+
+---
 
 # 4. Correction du bug
-Donner les étapes pour corriger le bug. 
+
+
+---
 
 # 5. Validation
 
 ## Procédure
-Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
-1.  Commande 1 - résultat attendu
-2. Commande 2 - résultat attendu
-3. ... 
+
+---
 
 ## Vérification
-- Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.  
+
+
+---
