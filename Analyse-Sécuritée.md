@@ -81,6 +81,19 @@ Voici toutes les vulnérabilités qu'on a identifiées pour le service mail :
 
 # Évaluer les menaces
 
+| Service        | Menace                                                                 | Vraisemblance | Impact     | Niveau de risque |
+|----------------|------------------------------------------------------------------------|----------------|------------|-----------------|
+| **VPS**        | Accès root via mot de passe faible                                     | Élevée         | Élevé      |  **Élevé**      |
+|                | Logiciels obsolètes                                                    | Moyenne        | Élevé      |  **Élevé**      |
+|                | Configuration faible                                                   | Élevée         | Moyen      |  **Élevé**      |
+| **DNS**        | Mauvaise configuration des zones → redirections incorrectes            | Moyenne        | Moyen      |  **Moyen**      |
+|                | Accès non sécurisé → redirection vers sites de phishing                | Élevée         | Élevé      |  **Élevé**      |
+| **Web**        | Fichiers sensibles accessibles                                         | Moyenne        | Moyen      |  **Moyen**      |
+|                | Mauvaises permissions fichiers → blocage ou fuite de données           | Moyenne        | Moyen      |  **Moyen**      |
+|                | Injection SQL → vol/modif de données                                   | Élevée         | Élevé      |  **Élevé**      |
+| **Mail**       | SPF/DKIM/DMARC mal configurés → usurpation et spam                     | Élevée         | Élevé      |  **Élevé**      |
+|                | Mauvaise sécurisation du service mail                                  | Moyenne        | Élevé      |  **Élevé**      |
+|                | SMTP en open relay → envoi de spam/phishing                            | Élevée         | Élevé      |  **Élevé**      |
 
 
 # Choisir et mettre en œuvre des contre-mesures pour contrer les risques
