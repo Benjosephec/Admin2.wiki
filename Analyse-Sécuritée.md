@@ -137,3 +137,5 @@ Pour contrer les mesures, les solutions proposées sont :
 | Mail    | 2h   | 4h   |
 
 # Amélioration continue
+
+Afin d’avoir une amélioration continue optimal, il est essentiel d'implémenter une surveillance continue et des mesures préventives afin de détecter les vulnérabilités dès leur apparition afin de minimiser les risques. Il est aussi nécessaire de faire des mises à jour régulières afin de répondre à de nouvelles menaces ou de vulnérabilités non corrigées.
