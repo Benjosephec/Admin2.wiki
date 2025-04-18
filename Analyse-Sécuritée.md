@@ -98,6 +98,23 @@ Voici toutes les vulnérabilités qu'on a identifiées pour le service mail :
 
 # Choisir et mettre en œuvre des contre-mesures pour contrer les risques
 
+Pour contrer les mesures, les solutions proposées sont : 
+
+* VPS : *
+- Désactivation du ssh pour root
+- Mettre en place une authentification par clé ssh 
+- Mettre le système à jour de manière régulière 
+- Application de mots de passe fort
+
+* DNS : *
+- Vérification et validation du fichier de zone
+- Pare-feu pour filtrer les requêtes DNS
+
+* Web : *
+- Ne pas stocker les fichiers importants au même niveau que le site
+- Vérifier et Valider les permissions sur tous les fichiers
+- 
+
 # Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
 # Evaluer et maintenir les contre-mesures
