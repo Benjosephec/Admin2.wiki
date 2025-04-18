@@ -125,9 +125,9 @@ Pour contrer les mesures, les solutions proposées sont :
 
 # Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
-RPO (Recovery Point Objective) : La durée maximale d’indisponibilité ne doit pas permettre une perte de données supérieure à 6 heures. Il est donc important de faire une backup au moins toutes les 6 heures.
+* RPO (Recovery Point Objective) : La durée maximale d’indisponibilité ne doit pas permettre une perte de données supérieure à 6 heures. Il est donc important de faire une backup au moins toutes les 6 heures.
 
-RTO (Recovery Time Objective) : La durée maximale acceptable pour rétablir le service est de 12 heures. Ce temps peut changer en fonction du service concerné.
+* RTO (Recovery Time Objective) : La durée maximale acceptable pour rétablir le service est de 12 heures. Ce temps peut changer en fonction du service concerné.
 
 | Service | RPO  | RTO  |
 |---------|------|------|
@@ -136,4 +136,4 @@ RTO (Recovery Time Objective) : La durée maximale acceptable pour rétablir le 
 | Web     | 3h   | 6h   |
 | Mail    | 2h   | 4h   |
 
-# Evaluer et maintenir les contre-mesures
+# Amélioration continue
