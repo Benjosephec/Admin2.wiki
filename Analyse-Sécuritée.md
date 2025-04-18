@@ -100,20 +100,28 @@ Voici toutes les vulnérabilités qu'on a identifiées pour le service mail :
 
 Pour contrer les mesures, les solutions proposées sont : 
 
-* VPS : *
+*VPS :*
 - Désactivation du ssh pour root
 - Mettre en place une authentification par clé ssh 
 - Mettre le système à jour de manière régulière 
 - Application de mots de passe fort
 
-* DNS : *
+*DNS :*
 - Vérification et validation du fichier de zone
 - Pare-feu pour filtrer les requêtes DNS
 
-* Web : *
+*Web :*
 - Ne pas stocker les fichiers importants au même niveau que le site
 - Vérifier et Valider les permissions sur tous les fichiers
-- 
+- Filtrer et valider les entrées utilisateurs
+
+*Mail :*
+
+- Configurer correctement le DNS (SPF, DMARC, DKIM)
+- Utiliser des outils pour vérifier la bonne configuration tel que MXToolbox
+- Forcer TLS/SSL pour la connexion
+- Utiliser les ports SMTP utilisé uniquement 
+— Configurer les serveurs pour relayer seulement les serveurs utilisés. 
 
 # Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
