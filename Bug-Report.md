@@ -143,6 +143,8 @@ Par la suite, on a vérifié le fichier de la db pour voir si elle existait. Ré
 
 ## Procédure
 
+Après l'écriture des fichiers, on a relancé le container MariaDB et tout fonctionnait correctement.
+
 ---
 
 ## Vérification
