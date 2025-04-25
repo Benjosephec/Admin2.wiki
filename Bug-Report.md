@@ -117,16 +117,22 @@ Le redémarrage du container MariaDB à "supprimé" les données des utilisateur
 
 Pour commencer, on a troubleshoot les fichiers afin de trouver la source du problème. 
 
-## 1. On avait mis la mauvaise adresse ip, on a donc corrigé le problème et remis la correcte.
+## 1. 
 
-## 2. On a regardé les utilisateurs qui étaient présents, et comme indiquer précédemment, au redémarrage du container, la base de donnée et les utilisateurs ont été supprimés. On a donc dû créer un fichier qui au début du service créer un utilisateur afin d'avoir un utilisateur fonctionnel.
+On avait mis la mauvaise adresse ip, on a donc corrigé le problème et remis la correcte.
+
+## 2. 
+
+On a regardé les utilisateurs qui étaient présents, et comme indiquer précédemment, au redémarrage du container, la base de donnée et les utilisateurs ont été supprimés. On a donc dû créer un fichier qui au début du service créer un utilisateur afin d'avoir un utilisateur fonctionnel.
 
 <img width="318" alt="image" src="https://github.com/user-attachments/assets/cf0d1eac-590b-4775-84c3-09f3950d7e54" />
 
 <img width="447" alt="image" src="https://github.com/user-attachments/assets/7916a84e-f4ed-41f6-abe9-0cf1f5ed2a36" />
 
 
-## 3. Par la suite, on a vérifié le fichier de la db pour voir si elle existait. Résultat, elle n'existait pas ! Comme les utilisateurs, au redémarrage du container, la base de donnée a été supprimé. Comme pour les utilisateurs, on a écrit un fichier afin de créer une base de donnée au lancement du container. 
+## 3. 
+
+Par la suite, on a vérifié le fichier de la db pour voir si elle existait. Résultat, elle n'existait pas ! Comme les utilisateurs, au redémarrage du container, la base de donnée a été supprimé. Comme pour les utilisateurs, on a écrit un fichier afin de créer une base de donnée au lancement du container. 
 
 <img width="1330" alt="image" src="https://github.com/user-attachments/assets/6227b2fd-767d-495b-8834-6f92ff06ebae" />
 
