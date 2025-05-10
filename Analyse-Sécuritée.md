@@ -10,11 +10,32 @@
 
 3. Le service Web : 
 
-- Ce service permet de mettre en route des sites accessibles, il permet de mettre en ligne/héberger des sites ou des applications via le VPS. Le type de bien est logique, car tout comme le service DNS, le service est dépendant de deux facteurs. Le vps et le service DNS. Si le vps est down ou attaqué, le service sera par définition inaccessible. De plus, si le service dns est rendu inaccessible ou même attaqué, l'attaquant peut utiliser le service afin de rediriger les clients/personnes sur des sites de fraudes. L'impact en cas de problèmes : l'attaquant peut utiliser le service à des fins non éthiques (site de fraude, phishing…), vol de donnés, injection de code malveillant,  
+- Ce service permet de mettre en route des sites accessibles, il permet de mettre en ligne/héberger des sites ou des applications via le VPS. Le type de bien est logique, car tout comme le service DNS, le service est dépendant de deux facteurs. Le vps et le service DNS. Si le vps est down ou attaqué, le service sera par définition inaccessible. De plus, si le service dns est rendu inaccessible ou même attaqué, l'attaquant peut utiliser le service afin de rediriger les clients/personnes sur des sites de fraudes. L'impact en cas de problèmes : l'attaquant peut utiliser le service à des fins non éthiques : 
+
+- Fraude et phishing : L'attaquant peut mettre en place des sites frauduleux dans le but de récupérer les données personnelles des utilisateurs.
+- Vol de données : Si le service n'est pas bien sécurisé, cela peut entrainer un accès non autorisé à des infos sensibles.
+- Injection de code malveillant : Si le service est compromis, les attaquants peuvent injecter du code (XSS "type d'attaque qui utilise tous les langages", SQLi "Injections qui s'attaquent directement à la base de donnée", etc...)
+
+Comment Protéger les données ? 
+
+3.1) Chiffrement des données : Utiliser un https pour garantir la sécurité des communications.
+3.2) Mises à jour régulières : Assurer que le VPS ait toujours les dernières versions pour la sécurité.
+3.3) Sauvegarde régulière : Mettre en place des sauvegardes régulière pour récupérer les données en cas de pannes. 
 
 4. Le service Mail
 
 - Ce service permet d'envoyer et de réceptionner des mails, tout ça est également géré par le vps. Tout comme le service Dns et web, ce service est dépendant des autres. Si le service DNS est attaqué, et est rendu inaccessible, le service de mail ne pourra donc pas tourner et on ne pourra pas envoyer de mail. L'impact en cas de problèmes : l'envoie de spam, envoie de mail contenant des sites vers du phishing.
+
+- Vol de données : Un email mal sécurisé peut exposer les données sensibles des utilisateurs.
+- Spam et potentiel phishing : Le service mail peut être utilisé pour envoyé des mails en spam contenant des sites de phishing pour de potentielles fraudes.
+- Intrusion : Si l'attaquant arrive à s'introduire dans le service mail, il peut se faire passer pour l'admin du service, ou encore accéder à des données de la victime.
+
+Comment Protéger ? 
+
+4.1) Chiffrement des mails : Utilisation de protocole tel que TLS pour chiffrer et protéger l'envoie de mail.
+4.2) Authentification renforcée : Mettre en place un système d'authentification à deux facteurs (A2F).
+4.3) Filtre anti-spam/anti-phishing  : Empecher la propagation des spams et des emails de phishing.
+
 
 # Liste des vulnérabilités et des menaces qui pèsent sur les biens
 
@@ -81,19 +102,20 @@ Voici toutes les vulnérabilités qu'on a identifiées pour le service mail :
 
 # Évaluer les menaces
 
-| Service        | Menace                                                                 | Vraisemblance | Impact     | Niveau de risque |
-|----------------|------------------------------------------------------------------------|----------------|------------|-----------------|
-| **VPS**        | Accès root via mot de passe faible                                     | Élevée         | Élevé      |  **Élevé**      |
-|                | Logiciels obsolètes                                                    | Moyenne        | Élevé      |  **Élevé**      |
-|                | Configuration faible                                                   | Élevée         | Moyen      |  **Élevé**      |
-| **DNS**        | Mauvaise configuration des zones → redirections incorrectes            | Moyenne        | Moyen      |  **Moyen**      |
-|                | Accès non sécurisé → redirection vers sites de phishing                | Élevée         | Élevé      |  **Élevé**      |
-| **Web**        | Fichiers sensibles accessibles                                         | Moyenne        | Moyen      |  **Moyen**      |
-|                | Mauvaises permissions fichiers → blocage ou fuite de données           | Moyenne        | Moyen      |  **Moyen**      |
-|                | Injection SQL → vol/modif de données                                   | Élevée         | Élevé      |  **Élevé**      |
-| **Mail**       | SPF/DKIM/DMARC mal configurés → usurpation et spam                     | Élevée         | Élevé      |  **Élevé**      |
-|                | Mauvaise sécurisation du service mail                                  | Moyenne        | Élevé      |  **Élevé**      |
-|                | SMTP en open relay → envoi de spam/phishing                            | Élevée         | Élevé      |  **Élevé**      |
+
+| Service   | Menace                                                                 | Vraisemblance | Impact  | Niveau de risque | Contre-mesure                                                                 |
+|-----------|------------------------------------------------------------------------|----------------|---------|------------------|--------------------------------------------------------------------------------|
+| **VPS**   | Accès root via mot de passe faible                                     | Élevée         | Élevé   | **Élevé**        | Désactiver l'accès SSH pour root, utiliser une authentification par clé SSH   |
+|           | Logiciels obsolètes                                                    | Moyenne        | Élevé   | **Élevé**        | Mettre à jour le système et les services régulièrement                         |
+|           | Configuration faible                                                   | Élevée         | Moyen   | **Élevé**        | Auditer les configurations, appliquer des bonnes pratiques de durcissement     |
+| **DNS**   | Mauvaise configuration des zones → redirections incorrectes            | Moyenne        | Moyen   | **Moyen**        | Vérifier et valider les fichiers de zone DNS                                  |
+|           | Accès non sécurisé → redirection vers sites de phishing                | Élevée         | Élevé   | **Élevé**        | Utiliser un pare-feu pour filtrer les requêtes DNS, sécuriser l'accès au DNS   |
+| **Web**   | Fichiers sensibles accessibles                                         | Moyenne        | Moyen   | **Moyen**        | Ne pas stocker les fichiers sensibles dans le dossier public du site           |
+|           | Mauvaises permissions fichiers → blocage ou fuite de données           | Moyenne        | Moyen   | **Moyen**        | Vérifier et corriger les permissions sur les fichiers                          |
+|           | Injection SQL → vol/modif de données                                   | Élevée         | Élevé   | **Élevé**        | Filtrer et valider toutes les entrées utilisateurs (préparées, ORM, etc.)      |
+| **Mail**  | SPF/DKIM/DMARC mal configurés → usurpation et spam                     | Élevée         | Élevé   | **Élevé**        | Configurer correctement SPF, DKIM et DMARC ; vérifier avec MXToolbox           |
+|           | Mauvaise sécurisation du service mail                                  | Moyenne        | Élevé   | **Élevé**        | Forcer l'utilisation de TLS/SSL, authentification forte                        |
+|           | SMTP en open relay → envoi de spam/phishing                            | Élevée         | Élevé   | **Élevé**        | Restreindre le relais SMTP aux serveurs autorisés uniquement                   |
 
 
 # Choisir et mettre en œuvre des contre-mesures pour contrer les risques
