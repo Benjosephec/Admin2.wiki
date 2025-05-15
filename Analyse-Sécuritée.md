@@ -170,3 +170,13 @@ Solution : Maintenir tous les services à jour dès qu’un correctif de sécuri
 # Amélioration continue
 
 Afin d’avoir une amélioration continue optimal, il est essentiel d'implémenter une surveillance continue et des mesures préventives afin de détecter les vulnérabilités dès leur apparition afin de minimiser les risques. Il est aussi nécessaire de faire des mises à jour régulières afin de répondre à de nouvelles menaces ou de vulnérabilités non corrigées.
+
+# Annexe IA
+
+J'ai utilisé l'ia pour corriger l'orthographe et la grammaire : 
+
+![Capture d'écran 2025-05-15 145736](https://github.com/user-attachments/assets/45e8c1b4-1c18-444a-9d8f-65910a73fe4a)
+
+Je l'ai aussi utilisé pour générer des tableaux pour rendre mieux sur le wiki : 
+
+![image](https://github.com/user-attachments/assets/7a59c582-0ab1-490f-9661-7c32b9b624d7)
