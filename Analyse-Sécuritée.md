@@ -160,16 +160,14 @@ Solution : Maintenir tous les services à jour dès qu’un correctif de sécuri
 
 ## Réaction en cas d'incident
 
-* RPO (Recovery Point Objective) : La durée maximale d’indisponibilité ne doit pas permettre une perte de données supérieure à 6 heures. Il est donc important de faire une backup au moins toutes les 6 heures.
+| Service | RPO        | Justification RPO                             | RTO  | Justification RTO     |                                                                                                         
+|---------|------------|-----------------------------------------------|------|-----------------------|
+| VPS     | 24h        | Sauvegardes quotidiennes réalisées.           | 2h   | Tous les services tournent sur le VPS, il faut donc réparer le VPS 
+                                                                                rapidement. Si le problème n'est pas résolu en 2h, on utilise la sauvegarde quotidienne du jour précédent. |
+| DNS     | 0h         | Il est impossible et inacceptable de perdre des fichiers de configuration DNS. Des backups récents sont toujours nécessaires en cas de suppression non voulue. | 1h   | En cas de mauvaise configuration, il faut revenir rapidement à la version précédente car tous les services dépendent du DNS.    |
+| Mail    | 2h         | Les mails sont importants, mais faire une sauvegarde après chaque mail envoyé n'est pas viable. Des sauvegardes régulières sont cependant nécessaires. | 4h   | Les mails sont importants, mais d'autres moyens de communication existent pendant la durée d'indisponibilité du service.          |
+| Web     | 1h         | Des informations importantes peuvent être perdues (nouveaux produits, commandes). Il faut donc faire des sauvegardes horaires. | 3h   | Le site est la vitrine de l'entreprise et doit être indisponible le moins longtemps possible pour satisfaire les utilisateurs.    |
 
-* RTO (Recovery Time Objective) : La durée maximale acceptable pour rétablir le service est de 12 heures. Ce temps peut changer en fonction du service concerné.
-
-| Service | RPO  | RTO  |
-|---------|------|------|
-| VPS     | 6h   | 12h  |
-| DNS     | 2h   | 4h   |
-| Web     | 3h   | 6h   |
-| Mail    | 2h   | 4h   |
 
 # Amélioration continue
 
