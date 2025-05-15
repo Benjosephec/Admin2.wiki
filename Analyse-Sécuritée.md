@@ -149,7 +149,12 @@ Pour contrer les mesures, les solutions proposées sont :
 
 ## Risques résiduels
 
-1.Risque de panne chez l'hébergeur(physique ou réseaux) qui sont généralement gérer par de la redondance mais qui peuvent toujours être un problème comme vu chez OVH avec les incendies en 2021
+1. Risque de panne chez l’hébergeur (matériel ou réseau), qui sont généralement atténués grâce à des systèmes de redondance. Cependant, ces incidents peuvent toujours survenir, comme l’a montré l’incendie chez OVH en 2021.
+Solution : Conserver les sauvegardes – ou au moins les plus critiques – sur un emplacement différent de celui des données principales.
+
+2. Failles de type zero-day sur les services utilisés : il s’agit de vulnérabilités inconnues du public et non encore corrigées par les développeurs, mais qui peuvent être exploitées par des attaquants malveillants.
+Solution : Maintenir tous les services à jour dès qu’un correctif de sécurité est publié, afin de réduire le temps d’exposition à ces vulnérabilités.
+
 
 ## Réaction en cas d'incident
 
