@@ -1,3 +1,7 @@
+# Schéma Réseau : 
+
+![image](https://github.com/user-attachments/assets/bd250f35-e47c-497d-b5e6-47db859a1241)
+
 # Liste des biens à protéger : 
 
 1. Le serveur VPS : 
