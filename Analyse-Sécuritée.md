@@ -147,10 +147,11 @@ Pour contrer les mesures, les solutions proposées sont :
 
 # Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
-##Risques résiduels
+## Risques résiduels
+
 1.Risque de panne chez l'hébergeur(physique ou réseaux) qui sont généralement gérer par de la redondance mais qui peuvent toujours être un problème comme vu chez OVH avec les incendies en 2021
 
-##Réaction en cas d'incident
+## Réaction en cas d'incident
 
 * RPO (Recovery Point Objective) : La durée maximale d’indisponibilité ne doit pas permettre une perte de données supérieure à 6 heures. Il est donc important de faire une backup au moins toutes les 6 heures.
 
