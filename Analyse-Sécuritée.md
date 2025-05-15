@@ -170,7 +170,7 @@ Solution : Maintenir tous les services à jour dès qu’un correctif de sécuri
 |         |     | des fichiers de configuration DNS. Des backups |      | version précédente car tous les services dépendent du DNS.          |
 |         |     | récents sont toujours nécessaires en cas de    |      |                                                                     | 
 |         |     | suppression non voulue.                        |      |                                                                     |
-|         &     |                                                |      |                                                                     | 
+|         |     |                                                |      |                                                                     | 
 ----------------------------------------------------------------------------------------------------------------------------------------------|
 | Mail    | 2h  | Les mails sont importants, mais faire une      | 4h   | Les mails sont importants, mais d'autres moyens de communication    |
 |         |     | sauvegarde après chaque mail envoyé n'est      |      | existent pendant la durée d'indisponibilité du service.             |
