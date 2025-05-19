@@ -28,7 +28,10 @@ Lors de la mise en place de notre site PHP, la connexion à la base de données 
 
 ![image](https://github.com/user-attachments/assets/1e988ded-310e-4512-9334-fb1cc57f9168)
 
-- Logs d’erreur Apache / PHP.
+- Logs d’erreur Apache / SQL.
+
+![image](https://github.com/user-attachments/assets/ec747efd-f35d-4478-adc2-274021fb63da)
+
 
 ---
 
