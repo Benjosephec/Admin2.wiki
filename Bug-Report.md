@@ -135,7 +135,7 @@ On a regardé les utilisateurs qui étaient présents, et comme indiquer précé
 
 ## 3. 
 
-Par la suite, on a vérifié le fichier de la db pour voir si elle existait. Résultat, elle n'existait pas ! Comme les utilisateurs, au redémarrage du container, la base de donnée a été supprimé. Comme pour les utilisateurs, on a écrit un fichier afin de créer une base de donnée au lancement du container. 
+Par la suite, on a vérifié le fichier de la db pour voir si il existait. Résultat, il n'existait pas ! Comme les utilisateurs, au redémarrage du container, la base de donnée a été supprimé. Comme pour les utilisateurs, on a écrit un fichier afin de créer une base de donnée au lancement du container. 
 
 <img width="1330" alt="image" src="https://github.com/user-attachments/assets/6227b2fd-767d-495b-8834-6f92ff06ebae" />
 
