@@ -16,7 +16,6 @@ Lors de la mise en place de notre site PHP, la connexion à la base de données 
 - **Résultat obtenu (bug) :**\
   Le site PHP affiche une erreur de connexion à la base de données après redémarrage du container MariaDB.
 
-**Screenshots à insérer :**
 - Résultat normalement attendu :
 
 ![image](https://github.com/user-attachments/assets/6f5b641c-9aa6-4272-ae4f-3df38be25eee)
@@ -24,6 +23,10 @@ Lors de la mise en place de notre site PHP, la connexion à la base de données 
 - Message d’erreur affiché sur le site PHP.
 
 ![image](https://github.com/user-attachments/assets/e348b723-850d-4687-83a8-8f26ebe7e4e0)
+
+- Trace Wireshark : 
+
+![image](https://github.com/user-attachments/assets/1e988ded-310e-4512-9334-fb1cc57f9168)
 
 - Logs d’erreur Apache / PHP.
 
