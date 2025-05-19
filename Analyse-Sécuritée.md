@@ -45,64 +45,57 @@ Comment Protéger ?
 
 ## Le serveur VPS : 
 
-### Vulnérabilités : 
+### Vulnérabilités & Menaces : 
 Voici toutes les vulnérabilités qu'on a identifiées pour le serveur vps : 
 
-- Accès root non protéger ou pas asser sécurisé.
-- Utilisations de logiciel trop ancien/obsolète. 
-- Mot de passe trop faible. 
-- Configuration et sécurisation trop faible.
-
-### Menaces : 
-
-- L'attaquant pourrait prendre la place de root et mettre en pérille le vps et ses accès.
-- L'utilisation de logiciel trop ancien ou obsolète n'utilisera pas les dernières versions pour le vps et pourrait corrompre des fichiers ou ne pas les faire fonctionner. 
-- L'attaquant pourrait prendre le contrôle en effectuant un brut force sur le mot de passe afin de se connecter au vps.
-- Configuration faible ce qui permet l'entrée sut le vps relativement simple.
-
+- Confidentialité : Exposition des mots de passes ou des clés SSH 
+- Intégrité : Modification non autorisée des fichiers Docker
+- Disponibilité : Défaillance des services de Docker, mise à jours non planifiées, expositions des ports.
 
 ## Le service DNS : 
 
-### Vulnérabilités : 
+### Vulnérabilités & Menaces : 
 Voici toutes les vulnérabilités qu'on a identifiées pour le service dns : 
 
-- Mauvaise configuration des zones 
-- Accès non sécurisé 
+- Confidentialité : Surveillance de la cache, potentielles fuites d'informations de zones
+- Intégrité : Falsification des enregistrements et empoisonement de la cache
+- Disponibilité : épuisment des ressources et attaques amplifiée
 
-### Menaces : 
+## Le service web/NGINX : 
 
-- La mauvaise redirection de zones, pourrait causer des problèmes de redirection sur le site, voir aucune redirection.
-- Accès trop simple au dns et permet donc la redirection sur des sites de phishing.
-
-## Le service Web : 
-
-### Vulnérabilités : 
+### Vulnérabilités & Menaces : 
 Voici toutes les vulnérabilités qu'on a identifiées pour le service web :
 
-- Fichier mal caché.
-- Mauvaise gestion des permissions des fichiers.
-- Injection SQL
-
-### Menaces : 
-
-- Exposition des fichiers permet donc la modification des données et l'obtention de données voir la suppression.
-- La mauvaise gestion des fichiers, pourrait empêcher l'écriture des données et donc ne pas enregistrer des données entrantes.
-- Les injections pouvant modifier les données de la base de données.
+- Confidentialité : Fuite des informations via HTTP, listage de répertoires
+- Intégrité : téléversement de fichiers à des fins non éthiques
+- Disponibilité : Attaque DDOS/HTTP flood, saturation des connexions
 
 ## Le service Mail : 
 
-### Vulnérabilités : 
+### Vulnérabilités & Menaces : 
 Voici toutes les vulnérabilités qu'on a identifiées pour le service mail :
 
-- Mauvaise configuration du SPF, DKIM, DMARC.
-- Mauvaise sécurisation du service mail.
-- SMTP configuré en open relay (ouvert). 
+- Confidentialité : Communication non chiffrée
+- Intégrité : Usurpation des adresses, potentiel altération de contenu 
+- Disponibilité : saturation de la file d'attente, spam, boucles d'erreurs
 
-### Menaces : 
+## Le service PHP : 
 
-- La mauvaise configuration du SPF pourrait permettre à l'attaquant de prendre possession de nos adresses mail et de notre identité, le DKIM (clé cryptographique) pourrait donc ne pas confirmer nos mails et donc les envoyer en spam ou autres, le DMARC la non-vérification des mails et tous les envoyer en quarantaine ou dans les spams. 
-— Accès au service mail et suppression des mails, du dkim, du spf, du dmarc.
-- Utilisation du serveur de mail à des fins non éthique qui pourrait servir pour envoyer des spams, envoie de mail de phishing…,
+### Vulnérabilités & Menaces : 
+Voici toutes les vulnérabilités qu'on a identifiées pour le service php :
+
+- Confidentialité : Divulgation des chemins internes ou des variables d'environement (.env)
+- Intégrité : Inclusion de fichiers non autorisé, éxecution de code non autoritaire
+- Disponibilité :  script qui s'exécute à l'infini, blocage des workers
+
+## Le service DB : 
+
+### Vulnérabilités & Menaces : 
+Voici toutes les vulnérabilités qu'on a identifiées pour le service db:
+
+- Confidentialité : Accès non autorisé aux données 
+- Intégrité : Risque limité (avec le mode read-only)
+- Disponibilité :  attaque déni de service affectant les performances
 
 # Évaluer les menaces
 
