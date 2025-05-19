@@ -40,7 +40,6 @@ Lors de la mise en place de notre site PHP, la connexion à la base de données 
 - **Infrastructure impliquée :**\
   Site PHP hébergé dans un container Docker, base de données MariaDB hébergée dans un autre container sur le même VPS.
 
-*(Schéma d’infrastructure à insérer ici.)*
 
 - **Logiciels utilisés :**
 
@@ -77,7 +76,6 @@ mysql -h <ip_container_mariadb> -u <user> -p
 
 - **Résultat obtenu :**\
   `Access denied for user 'user'@'%' (using password: YES)`\
-  *(Screenshot à insérer.)*
 
 - **Conclusion :**\
   Les accès distants pour l’utilisateur MariaDB ne sont pas configurés correctement dans le container, car la base et les utilisateurs n’existent plus.
@@ -95,8 +93,6 @@ SELECT user, host FROM mysql.user;
 
 - **Résultat obtenu :**\
   Aucun utilisateur pour l'hôte `%` (utilisateur absent).
-
-*(Screenshot à insérer.)*
 
 - **Conclusion :**\
   Le site PHP étant dans un autre container, MariaDB rejette la connexion car les utilisateurs n’existent plus suite au redémarrage.
@@ -124,10 +120,6 @@ Le redémarrage du container MariaDB à "supprimé" les données des utilisateur
 Pour commencer, on a troubleshoot les fichiers afin de trouver la source du problème. 
 
 ## 1. 
-
-On avait mis la mauvaise adresse ip, on a donc corrigé le problème et remis la correcte.
-
-## 2. 
 
 On a regardé les utilisateurs qui étaient présents, et comme indiquer précédemment, au redémarrage du container, la base de donnée et les utilisateurs ont été supprimés. On a donc dû créer un fichier qui au début du service créer un utilisateur afin d'avoir un utilisateur fonctionnel.
 
